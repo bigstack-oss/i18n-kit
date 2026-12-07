@@ -1,0 +1,64 @@
+{
+  "name": "@bigstack-oss/i18n-kit",
+  "version": "0.0.0",
+  "description": "Shared i18n glossary and checks for Bigstack products: one term, one translation, enforced in CI.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bigstack-oss/i18n-kit.git"
+  },
+  "homepage": "https://github.com/bigstack-oss/i18n-kit#readme",
+  "bugs": "https://github.com/bigstack-oss/i18n-kit/issues",
+  "keywords": [
+    "i18n",
+    "glossary",
+    "i18next",
+    "translation",
+    "lint"
+  ],
+  "bin": {
+    "i18n-kit": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./glossary.json": "./dist/glossary.json",
+    "./glossary.yaml": "./glossary.yaml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "glossary.yaml",
+    "templates",
+    "skills"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "pnpm@10.33.0",
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json && node scripts/buildGlossary.ts",
+    "tsc": "tsc --noEmit",
+    "test": "vitest run",
+    "lint": "pnpm tsc && pnpm prettier",
+    "prettier": "prettier --check .",
+    "prettier:fix": "prettier --write .",
+    "changeset": "changeset"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.31.0",
+    "@types/node": "^24.0.0",
+    "prettier": "^3.8.3",
+    "typescript": "~6.0.3",
+    "vitest": "^4.1.4",
+    "yaml": "^2.8.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

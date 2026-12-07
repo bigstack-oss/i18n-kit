@@ -1,0 +1,122 @@
+# @bigstack-oss/i18n-kit
+
+One glossary and one set of checks for every Bigstack product's translations.
+
+- **`glossary.yaml`**: one English product term → one Traditional Chinese (zh-TW) term, shared by
+  CubeCOS UI, CubeCMP, Cube UI and Skyline Console.
+- **`i18n-kit` CLI**: checks a repo's locale JSON against the glossary in CI, and tells people and
+  AI agents how to translate a string before they write it.
+- **Agent rules and skill**: a ready-made `AGENTS.md` section and an `i18n-add-key` skill, so coding
+  agents follow the glossary instead of inventing translations.
+
+> **TL;DR** Each product's locale JSON in git is the source of truth. This package does not store UI
+> sentences; it stores the **terms** those sentences must use, and fails CI when they don't.
+
+## Why
+
+Translations used to live in one Google Sheet per product, synced into JSON by a script. AI agents
+never read the sheet, the sync overwrote hand-added keys, and the same English got different Chinese
+across and within products (for example _Instance_ as 虛擬機, 雲端主機, 執行個體 and 虛擬機器).
+`i18n-kit` moves the rules next to the code, where reviewers, CI and agents all see them.
+
+## Glossary vs locale files
+
+|            | `glossary.yaml` (this repo)           | Locale JSON (each product repo)          |
+| ---------- | ------------------------------------- | ---------------------------------------- |
+| Holds      | Terms and rules                       | Every UI string                          |
+| Example    | `Instance → 虛擬機`, never `雲端主機` | `"instances.delete.title": "刪除虛擬機"` |
+| Size       | Tens to a few hundred entries         | Thousands of keys                        |
+| Shared     | Across all products                   | Per product; keys are never shared       |
+| Changed by | Glossary owner, through a PR here     | Every feature PR                         |
+
+## Quick start
+
+```sh
+pnpm add -D @bigstack-oss/i18n-kit     # or npm i -D / yarn add -D
+pnpm exec i18n-kit init                # writes i18n-kit.config.json, agent rules and the skill
+pnpm exec i18n-kit check               # run the checks
+```
+
+`init` finds every `en-US.json` / `zh-TW.json` pair in the repo, writes `i18n-kit.config.json`, adds
+the i18n section to `AGENTS.md` (or `CLAUDE.md`), and installs `.claude/skills/i18n-add-key`. Review
+what it wrote, then add a script and a CI step:
+
+```json
+{ "scripts": { "i18n:check": "i18n-kit check" } }
+```
+
+## Commands
+
+| Command                             | What it does                                                                 |
+| ----------------------------------- | ---------------------------------------------------------------------------- |
+| `i18n-kit check`                    | Run every rule. Exit code 1 on errors.                                       |
+| `i18n-kit check --since <ref>`      | Report only keys added or changed since a git ref (for repos with old debt). |
+| `i18n-kit lookup "Delete instance"` | Glossary terms, words to keep in English, and existing translations.         |
+| `i18n-kit report`                   | Counts per rule with examples. `--format markdown` for a PR or ticket.       |
+| `i18n-kit glossary`                 | Print the glossary.                                                          |
+| `i18n-kit init`                     | Set up a repo (`--no-agents`, `--no-skill` to skip parts).                   |
+
+Options: `--config <file>`, `--en <file> --zh <file>` (no config needed), `--glossary <file.json>`,
+`--format text|json|github|markdown`, `--no-fail`, `--max-warnings <n>`. In GitHub Actions `check`
+prints annotations by default, so problems show on the PR's changed lines.
+
+## Rules
+
+| Rule                       | Default | Catches                                                |
+| -------------------------- | ------- | ------------------------------------------------------ |
+| `missing-key`, `extra-key` | error   | A key in only one of en-US / zh-TW                     |
+| `empty-value`              | error   | Empty zh-TW, or `MISSING` left by the old sheet sync   |
+| `placeholder-mismatch`     | error   | `{{count}}` in en-US but `{{cnt}}` or nothing in zh-TW |
+| `tag-mismatch`             | error   | `<bold>`, `<hyperlink1>` dropped or renamed            |
+| `simplified-chinese`       | error   | Simplified characters (这, 网, 设…)                    |
+| `do-not-translate`         | error   | A brand, unit or acronym translated (Ceph, vCPU, GiB…) |
+| `forbidden-term`           | error   | A variant the glossary forbids (雲端主機 for Instance) |
+| `glossary-term`            | warning | The approved term is missing or left in English        |
+| `key-naming`               | warning | Key not shaped like `page.context.label`               |
+| `inconsistent-translation` | warning | The same English translated differently in this repo   |
+| `untranslated`             | warning | zh-TW identical to en-US (acronyms excepted)           |
+
+A term with `status: proposed` only ever warns. `forbidden-term` also only warns when the approved
+term is present too (新增 may translate "Add" in "Add … Create …").
+
+## Config
+
+```json
+{
+  "$schema": "./node_modules/@bigstack-oss/i18n-kit/templates/config.schema.json",
+  "sets": [{ "name": "web-app", "en": "src/locales/en-US.json", "zhTW": "src/locales/zh-TW.json" }],
+  "rules": { "key-naming": "off" },
+  "ignore": [{ "key": "billing.legacy.*", "rules": ["forbidden-term"], "reason": "Removed in 4.0" }]
+}
+```
+
+Locale files may be flat (`"a.b.c": "…"`) or nested; both are flattened to dot-notation keys.
+
+## Adopting in a repo with existing translations
+
+1. `i18n-kit report --format markdown` to see the current state.
+2. In CI, run `i18n-kit check --since origin/<base-branch>`: new and changed strings must pass;
+   old ones are only reported.
+3. Clean up one area per PR, then drop `--since`.
+
+## Changing the glossary
+
+Product PRs list new terms under **Glossary candidates**. The glossary owner opens a PR here; see
+[CONTRIBUTING.md](CONTRIBUTING.md). Each release bumps the package version, so product repos pick up
+new rules when they upgrade, never by surprise.
+
+## Development
+
+```sh
+pnpm install
+pnpm test        # vitest
+pnpm build       # tsc + glossary.yaml → dist/glossary.json
+pnpm lint        # tsc + prettier
+```
+
+Releases use [Changesets](https://github.com/changesets/changesets): add one with `pnpm changeset`;
+merging the generated "Version Packages" PR publishes to npm.
+
+## License
+
+[Apache-2.0](LICENSE)

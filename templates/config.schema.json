@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "i18n-kit config",
+  "type": "object",
+  "required": ["sets"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "sets": {
+      "type": "array",
+      "minItems": 1,
+      "description": "en-US / zh-TW locale file pairs to check.",
+      "items": {
+        "type": "object",
+        "required": ["name", "en", "zhTW"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "description": "Label shown in reports." },
+          "en": {
+            "type": "string",
+            "description": "Path to the en-US JSON, relative to the repo root."
+          },
+          "zhTW": {
+            "type": "string",
+            "description": "Path to the zh-TW JSON, relative to the repo root."
+          }
+        }
+      }
+    },
+    "rules": {
+      "type": "object",
+      "description": "Override a rule's severity.",
+      "propertyNames": {
+        "enum": [
+          "missing-key",
+          "extra-key",
+          "empty-value",
+          "placeholder-mismatch",
+          "tag-mismatch",
+          "simplified-chinese",
+          "do-not-translate",
+          "forbidden-term",
+          "glossary-term",
+          "key-naming",
+          "inconsistent-translation",
+          "untranslated"
+        ]
+      },
+      "additionalProperties": { "enum": ["error", "warning", "off"] }
+    },
+    "ignore": {
+      "type": "array",
+      "description": "Per-key exceptions. Give a reason so reviewers can judge it.",
+      "items": {
+        "type": "object",
+        "required": ["key"],
+        "additionalProperties": false,
+        "properties": {
+          "key": { "type": "string", "description": "Exact key, or a prefix ending in *." },
+          "rules": { "type": "array", "items": { "type": "string" } },
+          "reason": { "type": "string" }
+        }
+      }
+    },
+    "keyPattern": {
+      "type": "string",
+      "description": "Regular expression every key must match (rule key-naming)."
+    }
+  }
+}

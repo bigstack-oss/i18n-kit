@@ -1,0 +1,131 @@
+# Bigstack i18n glossary
+#
+# One English product term -> one Traditional Chinese (zh-TW) term, shared by every
+# Bigstack product (CubeCOS UI, CubeCMP, Cube UI, Skyline Console, ...).
+#
+# This file holds TERMS, not UI sentences. Sentences ("Delete instance {{name}}?")
+# live in each product repo's locale JSON and must follow the terms below.
+#
+# Fields
+#   en         English term as it appears in UI copy. Matched case-insensitively,
+#              on word boundaries, with simple plurals (s / es).
+#   zh-TW      The one approved translation.
+#   aliases    Other English spellings of the same term (optional).
+#   forbidden  zh-TW variants that must not be used for this term (optional).
+#   exceptions English phrases where the term means something else, with their
+#              own translation (optional).
+#   status     approved (default): violations are errors.
+#              proposed: still under discussion; violations are warnings only.
+#   note       Context for translators and reviewers (optional).
+#
+# How to change this file: see CONTRIBUTING.md. Product teams propose terms in
+# their feature PR ("Glossary candidates"); the glossary owner merges them here.
+
+version: 1
+
+terms:
+  - en: Instance
+    zh-TW: 虛擬機
+    forbidden: [雲端主機, 虛擬機器, 實例]
+    exceptions:
+      - en: instance type
+        zh-TW: 執行個體類型
+        note: AWS EC2 wording; follows AWS's own Traditional Chinese term.
+    note: An OpenStack / CubeCMP compute instance.
+
+  - en: Flavor
+    zh-TW: 規格
+    forbidden: [虛擬機類別, 實例類型]
+    note: OpenStack flavor (vCPU, RAM and disk size of an instance). Do not leave "flavor" in English.
+
+  - en: Volume
+    zh-TW: 磁碟區
+    forbidden: [雲硬碟, 儲存卷]
+
+  - en: Image
+    zh-TW: 映像檔
+    forbidden: [鏡像]
+    note: VM or container image. 鏡像 is mainland usage.
+
+  - en: Snapshot
+    zh-TW: 快照
+
+  - en: Project
+    zh-TW: 專案
+    forbidden: [項目]
+    note: OpenStack / CubeCMP project (tenant). 項目 means "item" in Taiwan usage.
+
+  - en: Quota
+    zh-TW: 配額
+
+  - en: Floating IP
+    zh-TW: 浮動 IP
+    forbidden: [浮動IP]
+    note: Keep one half-width space between Chinese and Latin text.
+
+  - en: Key pair
+    aliases: [keypair]
+    zh-TW: 金鑰對
+    forbidden: [密鑰對]
+    status: proposed
+    note: Pending decision. 金鑰 matches "API 金鑰" usage elsewhere.
+
+  - en: Port
+    zh-TW: 連接埠
+    status: proposed
+    note: Pending decision between 埠 (shorter, used by CubeCOS and Skyline) and 連接埠 (CubeCMP).
+
+  - en: Create
+    zh-TW: 建立
+    forbidden: [新增]
+    note: Use 新增 only for "Add".
+
+  - en: Confirm
+    zh-TW: 確認
+    forbidden: [確定]
+
+  - en: Reset
+    zh-TW: 重設
+    forbidden: [重置]
+    status: proposed
+    note: Pending decision. 重設 for settings and forms; hardware wording ("hard reset" 硬重置) may need an exception.
+
+  - en: Details
+    zh-TW: 詳細資訊
+    forbidden: [詳情]
+    status: proposed
+    note: Pending decision. 詳細資訊 for labels and tabs; "了解詳情" reads naturally in sentences.
+
+  - en: Description
+    zh-TW: 描述
+    status: proposed
+    note: 說明 is still used for help text; decide whether field labels must use 描述.
+
+# Never translated: brands, platforms, services, units and acronyms.
+# If the English text contains one of these, the zh-TW text must contain it verbatim
+# (or one of the short forms listed under `allow`).
+doNotTranslate:
+  - OpenStack
+  - Rancher
+  - Ceph
+  - Keycloak
+  - en: Kubernetes
+    allow: [K8s]
+  - AWS
+  - EC2
+  - CPU
+  - vCPU
+  - GPU
+  - vGPU
+  - IP
+  - API
+  - GiB
+  - MiB
+  - TiB
+  - GB
+  - MB
+  - TB
+  - IPMI
+  - CIDR
+  - DNS
+  - SSH
