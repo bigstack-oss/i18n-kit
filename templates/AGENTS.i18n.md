@@ -12,6 +12,8 @@ Google Sheet to update and no sync script to run.
   **Glossary candidates** in the PR description. Do not edit the glossary from a product repo.
 - Keep brands, services, units and acronyms in English (OpenStack, Ceph, vCPU, GiB, IP, ...).
 - Traditional Chinese (Taiwan) only. Put one half-width space between Chinese and Latin text or numbers.
+- Status labels: a past-participle status starts with 已 (Failed 已失敗, Stopped 已停止, Finished 已完成);
+  Success is 成功; ongoing states end in 中 (啟動中). In sentences, "Failed to create …" is 建立…失敗.
 - Keys follow `page.context.label`. Plurals use `key_one` / `key_other` with `{{count}}`.
   Keep every `{{placeholder}}` and `<tag>` from en-US in zh-TW.
 - Run `npx i18n-kit check` before committing and fix every error. Explain any warning you leave.
