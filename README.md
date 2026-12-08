@@ -112,15 +112,22 @@ start failing on existing strings. With Dependabot, keep i18n-kit out of grouped
 release gets its own pull request and its CI result shows what the new glossary changes:
 
 ```yaml
-# .github/dependabot.yml, in the npm entry
-groups:
-  minor-and-patch:
-    applies-to: version-updates
-    update-types: [minor, patch]
-    exclude-patterns: ['@bigstack-oss/i18n-kit']
+# .github/dependabot.yml
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      minor-and-patch:
+        applies-to: version-updates
+        update-types: [minor, patch]
+        exclude-patterns: ['@bigstack-oss/i18n-kit']
 ```
 
-A repo without an npm entry adds one with `schedule: { interval: weekly }`.
+If the npm entry already has groups, add the `exclude-patterns` line to **every** group whose
+patterns match the package (a catch-all `patterns: ['*']` does), or i18n-kit is still bundled.
 
 ## Development
 
