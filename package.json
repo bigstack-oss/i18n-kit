@@ -1,6 +1,6 @@
 {
   "name": "@bigstack-oss/i18n-kit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Shared i18n glossary and checks for Bigstack products: one term, one translation, enforced in CI.",
   "license": "Apache-2.0",
   "type": "module",
