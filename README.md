@@ -105,6 +105,23 @@ Product PRs list new terms under **Glossary candidates**. The glossary owner ope
 [CONTRIBUTING.md](CONTRIBUTING.md). Each release bumps the package version, so product repos pick up
 new rules when they upgrade, never by surprise.
 
+## Staying up to date
+
+Upgrade through a pull request, not silently: a release can move a term to `approved`, so CI may
+start failing on existing strings. With Dependabot, keep i18n-kit out of grouped updates so each
+release gets its own pull request and its CI result shows what the new glossary changes:
+
+```yaml
+# .github/dependabot.yml, in the npm entry
+groups:
+  minor-and-patch:
+    applies-to: version-updates
+    update-types: [minor, patch]
+    exclude-patterns: ['@bigstack-oss/i18n-kit']
+```
+
+A repo without an npm entry adds one with `schedule: { interval: weekly }`.
+
 ## Development
 
 ```sh

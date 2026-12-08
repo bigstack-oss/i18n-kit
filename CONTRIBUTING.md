@@ -29,6 +29,13 @@
   `i18n-kit report` on the product repos to see it.
 - Keep brands, services, units and acronyms in English (`doNotTranslate`).
 - One half-width space between Chinese and Latin text: 浮動 IP.
+- Keep a measure word when the string follows a number: `{{count}} errors` → 個錯誤.
+  `inconsistent-translation` then reports it against the bare noun (錯誤); add an `ignore` entry
+  with that reason instead of dropping the measure word.
+- Status labels: a status in the past participle starts with 已 (Failed 已失敗, Stopped 已停止,
+  Finished 已完成), so it stays distinct from a base-form status in the same set (Fail 失敗).
+  Success stays 成功; ongoing states end in 中 (啟動中). This is a style rule, not a glossary term:
+  in sentences, "Failed to create …" is still 建立…失敗.
 
 ## Changing the CLI
 

@@ -35,6 +35,10 @@ for step 4.
 - Traditional Chinese (Taiwan) only. One half-width space between Chinese and Latin text or numbers:
   `3 個虛擬機`, `浮動 IP`.
 - Full-width punctuation in Chinese sentences (，。：？), none at the end of buttons and labels.
+- Status labels: a past-participle status starts with 已 (Failed `已失敗`, Stopped `已停止`,
+  Finished `已完成`), so it differs from a base-form status in the same set (Fail `失敗`). Success is
+  `成功`; ongoing states end in 中 (`啟動中`). Only for status labels: in a sentence,
+  "Failed to create the instance" is `建立虛擬機失敗`.
 
 ## 4. Check, then report
 
