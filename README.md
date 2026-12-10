@@ -53,6 +53,7 @@ what it wrote, then add a script and a CI step:
 | `i18n-kit check --since <ref>`      | Report only keys added or changed since a git ref (for repos with old debt). |
 | `i18n-kit lookup "Delete instance"` | Glossary terms, words to keep in English, and existing translations.         |
 | `i18n-kit report`                   | Counts per rule with examples. `--format markdown` for a PR or ticket.       |
+| `i18n-kit fix`                      | Preview safe forbidden → approved swaps. `--write` applies them.             |
 | `i18n-kit glossary`                 | Print the glossary.                                                          |
 | `i18n-kit init`                     | Set up a repo (`--no-agents`, `--no-skill` to skip parts).                   |
 
@@ -108,7 +109,9 @@ new rules when they upgrade, never by surprise.
 ## Staying up to date
 
 Upgrade through a pull request, not silently: a release can move a term to `approved`, so CI may
-start failing on existing strings. With Dependabot, keep i18n-kit out of grouped updates so each
+start failing on existing strings. In that pull request, run `i18n-kit check` without `--since` (an
+upgrade changes no locale keys, so `--since` reports nothing) and `i18n-kit fix --write` for the
+safe swaps. With Dependabot, keep i18n-kit out of grouped updates so each
 release gets its own pull request and its CI result shows what the new glossary changes:
 
 ```yaml
@@ -128,6 +131,23 @@ updates:
 
 If the npm entry already has groups, add the `exclude-patterns` line to **every** group whose
 patterns match the package (a catch-all `patterns: ['*']` does), or i18n-kit is still bundled.
+
+## Fixing forbidden terms
+
+`i18n-kit fix` replaces a forbidden variant with the approved zh-TW (雲端主機 → 虛擬機). It previews
+by default; `--write` changes the zh-TW files, touching only the value on each key's line. Use it in
+the upgrade pull request after a release approves new terms, then review the diff like any other.
+
+It only fixes approved terms, never edits `{{placeholders}}` or tags, and leaves these for a person:
+
+| Left alone when                                      | Example                                            |
+| ---------------------------------------------------- | -------------------------------------------------- |
+| The variant is another term's approved zh-TW         | 恢復 is forbidden for Restore but right for Resume |
+| The approved term is already in the string           | "Add … Create …" → 新增…建立: 新增 translates Add  |
+| The variant appears more often than the English term | Two 恢復 for one "restore"                         |
+
+Options: `--since <ref>`, `--format text|json|markdown`, plus the common ones. Exit code 1 when a
+value could not be located in its file (for example a minified file); those are listed to fix by hand.
 
 ## Development
 

@@ -90,6 +90,26 @@ describe('glossary terms', () => {
     expect(rulesOf(issues)).toEqual(['warning:forbidden-term:page.a.empty'])
   })
 
+  it('does not count the approved term inside a longer forbidden variant (虛擬機 in 虛擬機器)', () => {
+    const glossary = {
+      ...testGlossary,
+      terms: [{ en: 'Instance', 'zh-TW': '虛擬機', forbidden: ['虛擬機器'] }],
+    }
+    const issues = checkLocales(
+      [
+        set({
+          'page.a.stop': ['Stop instance', '停止虛擬機器'],
+          'page.a.dup': ['Instance VM needs cloud-init', '虛擬機虛擬機器需要 cloud-init'],
+        }),
+      ],
+      glossary,
+    )
+    expect(rulesOf(only(issues, 'forbidden-term'))).toEqual([
+      'error:forbidden-term:page.a.stop',
+      'warning:forbidden-term:page.a.dup',
+    ])
+  })
+
   it('only warns for a proposed term', () => {
     const issues = checkLocales(
       [set({ 'page.a.key': ['Create a new key pair', '建立新的密鑰對'] })],

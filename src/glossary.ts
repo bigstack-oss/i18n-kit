@@ -88,3 +88,11 @@ export const loadGlossary = (path?: string): Glossary => {
 
 /** The English spellings a term is matched by. */
 export const spellingsOf = (term: GlossaryTerm): string[] => [term.en, ...(term.aliases ?? [])]
+
+/** Whether the approved zh-TW appears once the forbidden variants are taken out (虛擬機 inside 虛擬機器 does not count). */
+export const hasApproved = (term: GlossaryTerm, zhText: string): boolean =>
+  (term.forbidden ?? [])
+    .slice()
+    .sort((a, b) => b.length - a.length)
+    .reduce((text, variant) => text.split(variant).join(' '), zhText)
+    .includes(term['zh-TW'])
