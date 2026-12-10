@@ -45,6 +45,12 @@ what it wrote, then add a script and a CI step:
 { "scripts": { "i18n:check": "i18n-kit check" } }
 ```
 
+Run `init` from the repo root, where the config goes. The agent rules and the skill run the CLI the
+way this repo installed it: `npx --no-install i18n-kit` when it is in the root's `node_modules`, or
+the path to its bin when it is installed in a folder below (`web-app/node_modules/.bin/i18n-kit`).
+Never a bare `npx i18n-kit`: with nothing installed, npx fetches the unrelated npm package of that
+name and runs it.
+
 ## Commands
 
 | Command                             | What it does                                                                 |
@@ -128,6 +134,10 @@ updates:
         update-types: [minor, patch]
         exclude-patterns: ['@bigstack-oss/i18n-kit']
 ```
+
+After an upgrade, run `i18n-kit init` again: it rewrites the skill and the i18n section of
+`AGENTS.md` between its markers, and keeps the config. A section written by 0.1.x has no end marker,
+so `init` leaves it and says so; replace it by hand once.
 
 If the npm entry already has groups, add the `exclude-patterns` line to **every** group whose
 patterns match the package (a catch-all `patterns: ['*']` does), or i18n-kit is still bundled.
