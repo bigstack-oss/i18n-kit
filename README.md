@@ -145,9 +145,14 @@ It only fixes approved terms, never edits `{{placeholders}}` or tags, and leaves
 | The variant is another term's approved zh-TW         | 恢復 is forbidden for Restore but right for Resume |
 | The approved term is already in the string           | "Add … Create …" → 新增…建立: 新增 translates Add  |
 | The variant appears more often than the English term | Two 恢復 for one "restore"                         |
+| It overlaps another term's forbidden variant         | 實例 (Instance) inside 實例類型 (Flavor)           |
 
-Options: `--since <ref>`, `--format text|json|markdown`, plus the common ones. Exit code 1 when a
-value could not be located in its file (for example a minified file); those are listed to fix by hand.
+Matching is by characters, not words, so review the diff: a variant inside an unrelated word
+(新增 in 更新增量) would be replaced too.
+
+Options: `--since <ref>`, `--format text|json|markdown`, `--include-proposed` (also fix proposed
+terms, to preview approving them), plus the common ones. Exit code 1 when a value could not be
+written in place (for example a minified file); those are listed to fix by hand.
 
 ## Development
 

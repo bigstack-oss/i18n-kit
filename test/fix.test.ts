@@ -1,8 +1,9 @@
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { applyFixes, planFixes } from '../src/fix.ts'
+import { formatFixes } from '../src/format.ts'
 import { loadLocaleSet } from '../src/locales.ts'
 import type { Glossary } from '../src/types.ts'
 import { set } from './helpers.ts'
@@ -99,6 +100,28 @@ describe('planFixes', () => {
     expect(planFixes(sets, glossary, { rules: { 'forbidden-term': 'off' } }).fixes).toEqual([])
   })
 
+  it("leaves a variant that overlaps another term's forbidden variant (實例 in 實例類型)", () => {
+    const overlapping: Glossary = {
+      ...glossary,
+      terms: [
+        { en: 'Instance', 'zh-TW': '虛擬機', forbidden: ['實例'] },
+        { en: 'Flavor', 'zh-TW': '規格', forbidden: ['實例類型'] },
+      ],
+    }
+    const { fixes, skipped } = planFixes(
+      [set({ 'a.flavor': ['Instance flavor', '實例類型'] })],
+      overlapping,
+    )
+    expect(fixes).toEqual([])
+    expect(skipped.map((item) => item.variant).sort()).toEqual(['實例', '實例類型'])
+  })
+
+  it('fixes proposed terms only with includeProposed', () => {
+    const sets = [set({ 'a.key': ['Key pair', '密鑰對'] })]
+    expect(planFixes(sets, glossary).fixes).toEqual([])
+    expect(planFixes(sets, glossary, { includeProposed: true }).fixes[0]?.after).toBe('金鑰對')
+  })
+
   it('never edits inside placeholders or tags', () => {
     const { fixes } = plan({
       'a.tag': ['Create <bold>{{新增}}</bold>', '新增<bold>{{新增}}</bold>'],
@@ -132,6 +155,27 @@ describe('applyFixes', () => {
     }
   })
 
+  it('does not write a same-named deeper key in a nested file', () => {
+    const zh = { a: { x: { create: '新增' }, create: '新增' } }
+    const dir = write({ a: { x: { create: 'Add' }, create: 'Create' } }, zh)
+    const loaded = loadLocaleSet({ name: 'app', en: 'en.json', zhTW: 'zh.json' }, dir)
+    const { fixes } = planFixes([loaded], glossary)
+    expect(fixes.map((fix) => fix.key)).toEqual(['a.create'])
+    expect(applyFixes(fixes, dir)).toEqual(fixes)
+    expect(readFileSync(join(dir, 'zh.json'), 'utf8')).toBe(JSON.stringify(zh, null, 2) + '\n')
+  })
+
+  it('handles # and % in paths', () => {
+    const dir = write({ 'a.create': 'Create' }, { 'a.create': '新增' })
+    const odd = join(dir, 'c#1 %20')
+    mkdirSync(odd)
+    renameSync(join(dir, 'en.json'), join(odd, 'en.json'))
+    renameSync(join(dir, 'zh.json'), join(odd, 'zh.json'))
+    const loaded = loadLocaleSet({ name: 'app', en: 'en.json', zhTW: 'zh.json' }, odd)
+    expect(applyFixes(planFixes([loaded], glossary).fixes, odd)).toEqual([])
+    expect(readFileSync(join(odd, 'zh.json'), 'utf8')).toContain('"建立"')
+  })
+
   it('reports a value it cannot find on the key line instead of guessing', () => {
     const dir = write({ 'a.create': 'Create' }, { 'a.create': '新增' })
     const fixes = [
@@ -147,5 +191,25 @@ describe('applyFixes', () => {
       },
     ]
     expect(applyFixes(fixes, dir)).toEqual(fixes)
+  })
+})
+
+describe('formatFixes', () => {
+  it('lists values it could not write in markdown too', () => {
+    const fix = {
+      set: 'app',
+      key: 'a.create',
+      en: 'Create',
+      before: '新增',
+      after: '建立',
+      changes: [],
+    }
+    const out = formatFixes({ fixes: [fix], skipped: [] }, 'markdown', {
+      written: true,
+      failed: [fix],
+    })
+    expect(out).toContain('fixed 0, needs a person 1')
+    expect(out).toContain('Could not write 1 value(s)')
+    expect(out).toContain('`a.create`')
   })
 })

@@ -17,7 +17,7 @@ Usage
   i18n-kit check   [--since <git-ref>] [--format text|json|github|markdown] [--no-fail] [--max-warnings <n>]
   i18n-kit lookup  "<English text>" [--format text|json]
   i18n-kit report  [--format text|markdown] [--sample <n>]
-  i18n-kit fix     [--write] [--since <git-ref>] [--format text|json|markdown]
+  i18n-kit fix     [--write] [--include-proposed] [--since <git-ref>] [--format text|json|markdown]
   i18n-kit init    [--no-agents] [--no-skill]
   i18n-kit glossary
 
@@ -44,6 +44,7 @@ const { values, positionals } = parseArgs({
     'max-warnings': { type: 'string' },
     'no-fail': { type: 'boolean' },
     write: { type: 'boolean' },
+    'include-proposed': { type: 'boolean' },
     'no-agents': { type: 'boolean' },
     'no-skill': { type: 'boolean' },
     help: { type: 'boolean', short: 'h' },
@@ -124,7 +125,11 @@ const run = (): number => {
     const onlyKeys = values.since
       ? new Map(config.sets.map((set) => [set.name, changedKeysSince(set, values.since as string)]))
       : undefined
-    const plan = planFixes(sets, glossary, { ...options, onlyKeys })
+    const plan = planFixes(sets, glossary, {
+      ...options,
+      onlyKeys,
+      includeProposed: Boolean(values['include-proposed']),
+    })
     const failed = values.write ? applyFixes(plan.fixes) : []
     const format = values.format === 'json' || values.format === 'markdown' ? values.format : 'text'
     console.log(formatFixes(plan, format, { written: Boolean(values.write), failed }))
