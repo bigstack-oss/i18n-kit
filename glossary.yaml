@@ -101,6 +101,78 @@ terms:
     status: proposed
     note: 說明 is still used for help text; decide whether field labels must use 描述.
 
+  # CubeCMP terms, proposed for its new console (cubeump #90); the zh-TW is CubeCMP's own where it
+  # has one (i18n-kit lookup against its locale files, 2026-12-10).
+  - en: Cluster
+    zh-TW: 叢集
+    status: proposed
+    note: A COS cluster or a Kubernetes cluster. CubeCMP and CubeCOS both use 叢集.
+
+  - en: Site
+    zh-TW: 站台
+    status: proposed
+    note: A CubeCMP deployment as a whole, run by a Site Admin (站台管理員, as CubeCMP writes it).
+
+  - en: Spine
+    zh-TW: 主幹
+    status: proposed
+    note: The spine of a leaf-spine network; CubeCMP writes "Spine network" as 主幹網路.
+
+  - en: External network
+    zh-TW: 外部網路
+    status: proposed
+    note: OpenStack's provider network that floating IPs come from. As CubeCMP writes it.
+
+  - en: Security group
+    zh-TW: 安全群組
+    status: proposed
+    note: As CubeCMP writes it; it still leaves "AWS security group" in English, which this term warns on.
+
+  - en: Server group
+    zh-TW: 伺服器群組
+    status: proposed
+    note: OpenStack's (anti-)affinity group of instances; CubeCMP has no text for it yet.
+
+  - en: Bucket
+    zh-TW: 儲存貯體
+    status: proposed
+    note: An object storage bucket. CubeCMP writes 物件儲存貯體, which contains it; AWS uses the same word.
+
+  - en: Storage class
+    zh-TW: 儲存類別
+    status: proposed
+    note: A Kubernetes storage class. As CubeCMP writes it.
+
+  - en: Billing account
+    zh-TW: 計費帳戶
+    status: proposed
+    note: The account a project's usage is billed to; CubeCMP writes Billing as 計費.
+
+  - en: Price list
+    zh-TW: 價目表
+    status: proposed
+    note: The prices a billing account is charged by; CubeCMP writes Price as 價格.
+
+  - en: Statement
+    zh-TW: 對帳單
+    status: proposed
+    note: A billing statement for a period. Kept apart from an invoice, which CubeCMP writes as 帳單.
+
+  - en: Adjustment
+    zh-TW: 帳務調整
+    status: proposed
+    note: A credit or charge added to a statement by hand.
+
+  - en: API token
+    zh-TW: API 權杖
+    status: proposed
+    note: CubeCMP writes token as 權杖. Not an API key (API 金鑰).
+
+  - en: Drift
+    zh-TW: 偏移
+    status: proposed
+    note: A resource whose actual state differs from what CubeCMP recorded ("configuration drift").
+
 # Never translated: brands, platforms, services, units and acronyms.
 # If the English text contains one of these, the zh-TW text must contain it verbatim
 # (or one of the short forms listed under `allow`).
