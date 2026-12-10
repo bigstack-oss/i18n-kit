@@ -1,5 +1,17 @@
 # @bigstack-oss/i18n-kit
 
+## 0.2.0
+
+### Minor Changes
+
+- 54da92e: Add `i18n-kit fix`: preview, then with `--write` apply, safe replacements of forbidden zh-TW variants with the approved term. Strings where the swap could be wrong (the variant is another term's approved translation, the approved term is already present, or the counts differ) are listed for a person instead. `--include-proposed` previews what approving proposed terms would change.
+
+### Patch Changes
+
+- 3ac2c63: Propose 14 CubeCMP terms (Cluster, Site, Spine, External network, Security group, Server group, Bucket, Storage class, Billing account, Price list, Statement, Adjustment, API token, Drift). They are `proposed`, so they only warn.
+- 54da92e: `forbidden-term`: a forbidden variant that contains the approved term (虛擬機器 for 虛擬機) is now an error again. Before, the approved term inside the variant counted as "also present" and downgraded it to a warning.
+- bbd8bde: The agent rules and the `i18n-add-key` skill no longer say `npx i18n-kit`: in a repo whose root has no local install, that fetched and ran the unrelated npm package named `i18n-kit`. `init` now writes the command for how the repo installed the CLI, found from the folders that list the package and link its bin, not from where its files are (`npx --no-install i18n-kit`; the path to its bin when a folder below the root lists it, as in a pnpm workspace; `yarn i18n-kit` under Plug'n'Play, or `yarn workspace <name> i18n-kit` when only a workspace lists it), points `$schema` at that install, ends the `AGENTS.md` section with `<!-- /i18n-kit:agents -->`, and on a later run updates that section in place, keeping the file's line endings. A section written by 0.1.x is left as it is, with a note to replace it once by hand.
+
 ## 0.1.1
 
 ### Patch Changes
