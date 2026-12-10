@@ -1,4 +1,5 @@
 import { countBySeverity } from './check.js'
+import type { Fix, FixPlan } from './fix.js'
 import type { LookupResult } from './lookup.js'
 import type { Issue, RuleId } from './types.js'
 
@@ -169,4 +170,69 @@ export const formatLookup = (result: LookupResult, format: 'text' | 'json'): str
   if (!result.exact.length && !result.similar.length)
     out.push('', 'No existing translation found in this repo.')
   return out.join('\n')
+}
+
+const fixLocation = (item: { file?: string; line?: number; set: string }) =>
+  item.file ? `${item.file}${item.line ? `:${item.line}` : ''}` : item.set
+
+/** Render a `fix` plan: what was (or would be) changed, and what needs a person. */
+export const formatFixes = (
+  plan: FixPlan,
+  format: 'text' | 'json' | 'markdown',
+  { written, failed }: { written: boolean; failed: Fix[] },
+): string => {
+  const applied = plan.fixes.filter((fix) => !failed.includes(fix))
+  if (format === 'json')
+    return JSON.stringify({ written, fixes: applied, failed, skipped: plan.skipped }, null, 2)
+
+  const verb = written ? 'Fixed' : 'Would fix'
+  if (format === 'markdown') {
+    const lines = [
+      `**i18n-kit fix**: ${verb.toLowerCase()} ${applied.length}, needs a person ${plan.skipped.length}`,
+    ]
+    if (applied.length)
+      lines.push(
+        '',
+        '| Key | en-US | Before | After |',
+        '| --- | --- | --- | --- |',
+        ...applied.map(
+          (fix) =>
+            `| \`${escapeCell(fix.key)}\` | ${escapeCell(fix.en)} | ${escapeCell(fix.before)} | ${escapeCell(fix.after)} |`,
+        ),
+      )
+    if (plan.skipped.length)
+      lines.push(
+        '',
+        '| Key | en-US | zh-TW | Why not fixed |',
+        '| --- | --- | --- | --- |',
+        ...plan.skipped.map(
+          (item) =>
+            `| \`${escapeCell(item.key)}\` | ${escapeCell(item.en)} | ${escapeCell(item.zh)} | ${escapeCell(item.reason)} |`,
+        ),
+      )
+    return lines.join('\n')
+  }
+
+  const lines: string[] = []
+  for (const fix of applied)
+    lines.push(
+      `${fixLocation(fix)}  ${fix.key}  [${fix.changes.join(', ')}]`,
+      `  - ${fix.before}`,
+      `  + ${fix.after}`,
+    )
+  if (failed.length) {
+    lines.push('', `Could not locate ${failed.length} value(s) in the file; fix by hand:`)
+    for (const fix of failed) lines.push(`  ${fixLocation(fix)}  ${fix.key}`)
+  }
+  if (plan.skipped.length) {
+    lines.push('', `Needs a person (${plan.skipped.length}):`)
+    for (const item of plan.skipped)
+      lines.push(`  ${fixLocation(item)}  ${item.key}`, `    ${item.reason}  ${item.zh}`)
+  }
+  const tail = written ? '' : ' Run with --write to apply.'
+  lines.push(
+    '',
+    `i18n-kit: ${verb.toLowerCase()} ${applied.length} string(s), ${plan.skipped.length + failed.length} need a person.${applied.length ? tail : ''}`,
+  )
+  return lines.join('\n')
 }

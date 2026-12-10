@@ -1,4 +1,4 @@
-import { dntAccepted, dntWord, spellingsOf } from './glossary.js'
+import { dntAccepted, dntWord, hasApproved, spellingsOf } from './glossary.js'
 import { findKeyLine } from './locales.js'
 import { findSimplified } from './simplified.js'
 import {
@@ -176,7 +176,8 @@ export const checkLocales = (
         if (used.length) {
           // Approved term also present ("新增映像檔後會列在建立虛擬機頁面" for "Add ... Create ..."):
           // the variant may translate another English word, so only warn.
-          const alsoApproved = zhText.includes(term['zh-TW'])
+          // 虛擬機 inside the forbidden 虛擬機器 does not count as the approved term.
+          const alsoApproved = hasApproved(term, zhText)
           report(
             'forbidden-term',
             key,

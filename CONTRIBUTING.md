@@ -19,6 +19,11 @@
    - Add a changeset (`pnpm changeset`): **minor** when a term becomes `approved` or a new
      `forbidden` variant is added (product CI may start failing), **patch** otherwise.
 
+   Before approving a term, preview its effect: build, then run
+   `i18n-kit fix --glossary dist/glossary.json` in each product repo. Strings it lists under
+   "Needs a person" show where the new rule would be ambiguous; a forbidden variant that is another
+   term's approved zh-TW (恢復 for Restore and Resume) needs a `note` or an `exceptions` entry.
+
 3. The glossary owner reviews the wording with design and PM, then merges. The release PR publishes
    a new version; product repos upgrade when they are ready.
 
