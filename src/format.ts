@@ -188,7 +188,7 @@ export const formatFixes = (
   const verb = written ? 'Fixed' : 'Would fix'
   if (format === 'markdown') {
     const lines = [
-      `**i18n-kit fix**: ${verb.toLowerCase()} ${applied.length}, needs a person ${plan.skipped.length}`,
+      `**i18n-kit fix**: ${verb.toLowerCase()} ${applied.length}, needs a person ${plan.skipped.length + failed.length}`,
     ]
     if (applied.length)
       lines.push(
@@ -198,6 +198,18 @@ export const formatFixes = (
         ...applied.map(
           (fix) =>
             `| \`${escapeCell(fix.key)}\` | ${escapeCell(fix.en)} | ${escapeCell(fix.before)} | ${escapeCell(fix.after)} |`,
+        ),
+      )
+    if (failed.length)
+      lines.push(
+        '',
+        `Could not write ${failed.length} value(s); fix by hand:`,
+        '',
+        '| Key | File | en-US | zh-TW |',
+        '| --- | --- | --- | --- |',
+        ...failed.map(
+          (fix) =>
+            `| \`${escapeCell(fix.key)}\` | ${escapeCell(fixLocation(fix))} | ${escapeCell(fix.en)} | ${escapeCell(fix.before)} |`,
         ),
       )
     if (plan.skipped.length)
@@ -221,7 +233,7 @@ export const formatFixes = (
       `  + ${fix.after}`,
     )
   if (failed.length) {
-    lines.push('', `Could not locate ${failed.length} value(s) in the file; fix by hand:`)
+    lines.push('', `Could not write ${failed.length} value(s); fix by hand:`)
     for (const fix of failed) lines.push(`  ${fixLocation(fix)}  ${fix.key}`)
   }
   if (plan.skipped.length) {
