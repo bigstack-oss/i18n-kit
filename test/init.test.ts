@@ -82,6 +82,36 @@ describe('installedCli', () => {
     )
     expect(installedCli(root)).toEqual({ command: 'yarn i18n-kit', folder: '' })
   })
+
+  it("Yarn Plug'n'Play with the package listed only in a workspace below", () => {
+    const root = repo()
+    write(root, '.pnp.cjs')
+    write(root, 'package.json', JSON.stringify({ private: true, workspaces: ['web-app'] }))
+    write(
+      root,
+      'web-app/package.json',
+      JSON.stringify({
+        name: '@acme/web-app',
+        devDependencies: { '@bigstack-oss/i18n-kit': '0.2.0' },
+      }),
+    )
+    expect(installedCli(root)).toEqual({
+      command: 'yarn workspace @acme/web-app i18n-kit',
+      folder: '',
+    })
+  })
+
+  it("Yarn Plug'n'Play where no workspace that lists it has a name: refuse to download", () => {
+    const root = repo()
+    write(root, '.pnp.cjs')
+    write(root, 'package.json', '{"private":true}')
+    write(
+      root,
+      'web-app/package.json',
+      JSON.stringify({ devDependencies: { '@bigstack-oss/i18n-kit': '0.2.0' } }),
+    )
+    expect(installedCli(root)).toEqual(npx)
+  })
 })
 
 describe('init', () => {
@@ -126,6 +156,23 @@ describe('init', () => {
     expect(agents).toMatch(/<!-- \/i18n-kit:agents -->\n\nRepo notes after the block\.\n$/)
     expect(agents.match(/<!-- i18n-kit:agents -->/g)).toHaveLength(1)
     expect(init({ cwd: root })).toContain('kept i18n rules in AGENTS.md')
+  })
+
+  it('keeps CRLF line endings and does not add blank lines on later runs', () => {
+    const root = repo()
+    write(root, 'AGENTS.md', '# Repo\r\n')
+    install(root, 'web-app')
+    init({ cwd: root, skill: false })
+    write(root, 'AGENTS.md', `${read(root, 'AGENTS.md')}\r\nRepo notes.\r\n`)
+    const first = read(root, 'AGENTS.md')
+
+    expect(init({ cwd: root, skill: false })).toContain('kept i18n rules in AGENTS.md')
+    expect(init({ cwd: root, skill: false })).toContain('kept i18n rules in AGENTS.md')
+
+    const agents = read(root, 'AGENTS.md')
+    expect(agents).toBe(first)
+    expect(agents.replace(/\r\n/g, '')).not.toContain('\n')
+    expect(agents).toMatch(/<!-- \/i18n-kit:agents -->\r\n\r\nRepo notes\.\r\n$/)
   })
 
   it('leaves a 0.1 block, which has no end marker, and says how to replace it', () => {

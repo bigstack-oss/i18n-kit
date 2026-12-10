@@ -28,14 +28,18 @@ const packageRoot = () => new URL('..', import.meta.url)
 
 const PACKAGE = '@bigstack-oss/i18n-kit'
 
+const readPackage = (dir: string): Record<string, unknown> | undefined => {
+  try {
+    return JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8'))
+  } catch {
+    return undefined
+  }
+}
+
 /** True when the package.json in dir lists this package. */
 const declares = (dir: string) => {
-  try {
-    const pkg = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8'))
-    return [pkg.dependencies, pkg.devDependencies].some((deps) => deps && PACKAGE in deps)
-  } catch {
-    return false
-  }
+  const pkg = readPackage(dir) as { dependencies?: object; devDependencies?: object } | undefined
+  return [pkg?.dependencies, pkg?.devDependencies].some((deps) => deps && PACKAGE in deps)
 }
 
 /**
@@ -46,7 +50,9 @@ const declares = (dir: string) => {
  * - cwd lists it and has the bin: `npx --no-install i18n-kit`
  * - a folder below lists it and has the bin (e.g. web-app/): the path to that bin; the shallowest
  *   such folder, first by name
- * - Yarn Plug'n'Play (`.pnp.cjs`, no node_modules): `yarn i18n-kit`
+ * - Yarn Plug'n'Play (`.pnp.cjs`, no node_modules): `yarn i18n-kit` when cwd lists it; when only a
+ *   workspace below lists it, `yarn workspace <name> i18n-kit` (Yarn runs only the bins of the
+ *   current workspace's dependencies)
  * - none: `npx --no-install i18n-kit`, which refuses to download and asks for an install.
  * Folders are searched as for locale files: node_modules and dot folders (caches) are skipped.
  */
@@ -54,23 +60,35 @@ export const installedCli = (cwd: string, maxDepth = 4) => {
   const linked = (dir: string) =>
     declares(dir) && existsSync(join(dir, 'node_modules', '.bin', 'i18n-kit'))
   if (linked(cwd)) return { command: 'npx --no-install i18n-kit', folder: '' }
-  const found: string[] = []
-  const walk = (dir: string, depth: number) => {
-    if (depth > maxDepth) return
-    for (const entry of readdirSync(dir, { withFileTypes: true })) {
-      if (!entry.isDirectory() || SKIP_DIRS.has(entry.name) || entry.name.startsWith('.')) continue
-      const child = join(dir, entry.name)
-      if (linked(child)) found.push(relative(cwd, child).split(sep).join('/'))
-      else walk(child, depth + 1)
+  /** Folders below cwd that match, shallowest first, then by name. */
+  const below = (match: (dir: string) => boolean) => {
+    const found: string[] = []
+    const walk = (dir: string, depth: number) => {
+      if (depth > maxDepth) return
+      for (const entry of readdirSync(dir, { withFileTypes: true })) {
+        if (!entry.isDirectory() || SKIP_DIRS.has(entry.name) || entry.name.startsWith('.'))
+          continue
+        const child = join(dir, entry.name)
+        if (match(child)) found.push(relative(cwd, child).split(sep).join('/'))
+        else walk(child, depth + 1)
+      }
     }
+    walk(cwd, 1)
+    return found.sort((a, b) => a.split('/').length - b.split('/').length || a.localeCompare(b))
   }
-  walk(cwd, 1)
-  found.sort((a, b) => a.split('/').length - b.split('/').length || a.localeCompare(b))
-  if (found.length) {
-    const folder = `${found[0]}/`
+  const [bin] = below(linked)
+  if (bin) {
+    const folder = `${bin}/`
     return { command: `${folder}node_modules/.bin/i18n-kit`, folder }
   }
-  if (existsSync(join(cwd, '.pnp.cjs'))) return { command: 'yarn i18n-kit', folder: '' }
+  if (existsSync(join(cwd, '.pnp.cjs'))) {
+    if (declares(cwd)) return { command: 'yarn i18n-kit', folder: '' }
+    for (const folder of below(declares)) {
+      const name = readPackage(join(cwd, folder))?.name
+      if (typeof name === 'string' && name)
+        return { command: `yarn workspace ${name} i18n-kit`, folder: '' }
+    }
+  }
   return { command: 'npx --no-install i18n-kit', folder: '' }
 }
 
@@ -147,18 +165,21 @@ export const init = ({
       readFileSync(new URL('templates/AGENTS.i18n.md', packageRoot()), 'utf8'),
       cli.command,
     )
-    const block = `${AGENTS_MARKER}\n${snippet.endsWith('\n') ? snippet : `${snippet}\n`}${AGENTS_END}\n`
     const target =
       ['AGENTS.md', 'CLAUDE.md'].map((name) => join(cwd, name)).find(existsSync) ??
       join(cwd, 'AGENTS.md')
     const name = relative(cwd, target)
     const current = existsSync(target) ? readFileSync(target, 'utf8') : ''
+    // Keep the file's own line endings (a Windows checkout may have CRLF).
+    const eol = current.includes('\r\n') ? '\r\n' : '\n'
+    const body = snippet.replace(/\r?\n/g, eol)
+    const block = `${AGENTS_MARKER}${eol}${body.endsWith(eol) ? body : `${body}${eol}`}${AGENTS_END}${eol}`
     const start = current.indexOf(AGENTS_MARKER)
     const end = current.indexOf(AGENTS_END, start)
     if (start < 0) {
       writeFileSync(
         target,
-        `${current}${current && !current.endsWith('\n') ? '\n' : ''}${current ? '\n' : ''}${block}`,
+        `${current}${current && !current.endsWith('\n') ? eol : ''}${current ? eol : ''}${block}`,
       )
       done.push(`added i18n rules to ${name}`)
     } else if (end < 0) {
@@ -168,7 +189,9 @@ export const init = ({
       )
     } else {
       const updated =
-        current.slice(0, start) + block + current.slice(end + AGENTS_END.length).replace(/^\n/, '')
+        current.slice(0, start) +
+        block +
+        current.slice(end + AGENTS_END.length).replace(/^\r?\n/, '')
       writeFileSync(target, updated)
       done.push(
         updated === current ? `kept i18n rules in ${name}` : `updated i18n rules in ${name}`,
