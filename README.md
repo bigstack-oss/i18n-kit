@@ -48,7 +48,8 @@ what it wrote, then add a script and a CI step:
 Run `init` from the repo root, where the config goes. The agent rules and the skill run the CLI the
 way this repo installed it: `npx --no-install i18n-kit` when the root lists it, the path to its bin
 when a folder below lists it (`web-app/node_modules/.bin/i18n-kit`, as in a pnpm workspace), and
-`yarn i18n-kit` under Yarn Plug'n'Play.
+`yarn i18n-kit` under Yarn Plug'n'Play when the root lists it (`yarn workspace <name> i18n-kit`
+when only a workspace below does). An existing `AGENTS.md` keeps its line endings (LF or CRLF).
 Never a bare `npx i18n-kit`: with nothing installed, npx fetches the unrelated npm package of that
 name and runs it.
 
