@@ -1,6 +1,7 @@
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { format } from 'prettier'
 import { describe, expect, it } from 'vitest'
 import { init, installedCli } from '../src/init.ts'
 
@@ -197,7 +198,7 @@ describe('init', () => {
     const root = repo()
     install(root, '.')
     init({ cwd: root, skill: false })
-    expect(read(root, 'AGENTS.md').startsWith('<!-- i18n-kit:agents -->\n## i18n')).toBe(true)
+    expect(read(root, 'AGENTS.md').startsWith('<!-- i18n-kit:agents -->\n\n## i18n')).toBe(true)
     expect(existsSync(join(root, '.claude'))).toBe(false)
   })
 })
@@ -213,4 +214,17 @@ describe('shipped templates', () => {
       )
     },
   )
+
+  it('writes a block that Prettier leaves as it is, so a repo that checks Markdown stays green', async () => {
+    const root = repo()
+    write(root, 'AGENTS.md', '# Repo\n\nRepo notes.\n')
+    install(root, '.')
+    init({ cwd: root, skill: false })
+    const written = read(root, 'AGENTS.md')
+    expect(await format(written, { parser: 'markdown', printWidth: 100 })).toBe(written)
+
+    // A block Prettier already reformatted is updated in place and comes out the same.
+    init({ cwd: root, skill: false })
+    expect(read(root, 'AGENTS.md')).toBe(written)
+  })
 })

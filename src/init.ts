@@ -173,7 +173,9 @@ export const init = ({
     // Keep the file's own line endings (a Windows checkout may have CRLF).
     const eol = current.includes('\r\n') ? '\r\n' : '\n'
     const body = snippet.replace(/\r?\n/g, eol)
-    const block = `${AGENTS_MARKER}${eol}${body.endsWith(eol) ? body : `${body}${eol}`}${AGENTS_END}${eol}`
+    // A blank line inside each marker keeps the block as Prettier writes Markdown: the end marker
+    // would otherwise continue the last list item, and Prettier would move it.
+    const block = `${AGENTS_MARKER}${eol}${eol}${body.replace(/(\r?\n)+$/, '')}${eol}${eol}${AGENTS_END}${eol}`
     const start = current.indexOf(AGENTS_MARKER)
     const end = current.indexOf(AGENTS_END, start)
     if (start < 0) {
