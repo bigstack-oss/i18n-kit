@@ -405,6 +405,95 @@ terms:
     status: proposed
     note: An archive file is 封存檔案. 歸檔 is mainland usage.
 
+  # Terms from the CubeCMP review (i18n-kit #5), with the wording that issue suggests.
+
+  - en: Auto scaling group
+    zh-TW: 自動擴展群組
+    status: proposed
+    note: Labels and resource types. 自動擴展 alone names the feature.
+
+  - en: Attach
+    zh-TW: 掛載
+    exceptions:
+      - en: direct attach
+        zh-TW: 直接連接
+      - en: attach uplink
+        zh-TW: 連接上行網路
+      - en: attach private network
+        zh-TW: 連接私有網路
+    status: proposed
+    note: Attach a volume or an IP (掛載), as Skyline and most Taiwan cloud consoles write it. Attach a network or a policy is 連接. CubeCMP writes 附加 for both today, so 附加 is not forbidden until the contexts are split.
+
+  - en: Detach
+    zh-TW: 卸載
+    status: proposed
+    note: Detach a volume or an IP (卸載), the opposite of Attach (掛載). Detaching a network or a firewall keeps its own wording (CubeCMP writes 分離), so 分離 is not forbidden.
+
+  - en: Request
+    zh-TW: 申請
+    exceptions:
+      - en: API request
+        zh-TW: API 請求
+      - en: HTTP request
+        zh-TW: HTTP 請求
+      - en: bad request
+        zh-TW: 錯誤的請求
+      - en: programmatic request
+        zh-TW: 程式化請求
+      - en: connection request
+        zh-TW: 連線請求
+      - en: request ID
+        zh-TW: 請求 ID
+    status: proposed
+    note: A user's resource request in the approval workflow (資源申請, 申請已核准). Keep 請求 for HTTP and API requests.
+
+  - en: Approval
+    aliases: [approve, approved]
+    zh-TW: 核准
+    forbidden: [批准]
+    status: proposed
+
+  - en: Expiration time
+    aliases: [expiration date, expiry date]
+    zh-TW: 到期時間
+    forbidden: [過期時間]
+    status: proposed
+    note: The date something will expire. A validity period is 有效期限; the status "Expired" is 已過期.
+
+  - en: Validity period
+    zh-TW: 有效期限
+    status: proposed
+
+  - en: No data yet
+    zh-TW: 尚無資料
+    forbidden: [暫無資料]
+    status: proposed
+    note: Empty state before anything is created. "No data" is 沒有資料; an empty search is "No results found" 找不到結果.
+
+  - en: No results found
+    zh-TW: 找不到結果
+    status: proposed
+
+  - en: Load balancer rule
+    zh-TW: 負載平衡器規則
+    forbidden: [負載平衡規則]
+    status: proposed
+
+  - en: Secret
+    zh-TW: 機密
+    exceptions:
+      - en: secret key
+        zh-TW: 密鑰
+        note: Object storage secret key; AWS wording.
+    status: proposed
+    note: A secret value, such as an environment variable.
+
+  - en: Never expire
+    aliases: [never expires]
+    zh-TW: 永不
+    status: proposed
+    note: Expiry cells, and only this phrase. "never" in a sentence has its own wording, 從不 means "has never done", and alert frequency keeps 從不.
+
 # Never translated: brands, platforms, services, units and acronyms.
 # If the English text contains one of these, the zh-TW text must contain it verbatim
 # (or one of the short forms listed under `allow`).
@@ -421,6 +510,7 @@ doNotTranslate:
   - vCPU
   - GPU
   - vGPU
+  - pGPU
   - IP
   - API
   - GiB
@@ -433,3 +523,4 @@ doNotTranslate:
   - CIDR
   - DNS
   - SSH
+  - Slack
