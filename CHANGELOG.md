@@ -1,5 +1,11 @@
 # @bigstack-oss/i18n-kit
 
+## 0.2.1
+
+### Patch Changes
+
+- def3a6d: `init` writes the agent rules with a blank line inside each marker, so Prettier leaves the block as it is. Before, a repo that checks Markdown with Prettier failed after every `init`. A block already reformatted by Prettier is updated in place.
+
 ## 0.2.0
 
 ### Minor Changes
