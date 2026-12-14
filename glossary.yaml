@@ -173,6 +173,238 @@ terms:
     status: proposed
     note: A resource whose actual state differs from what CubeCMP recorded ("configuration drift").
 
+  # Candidates from the cross-product review (CubeCOS UI, CubeCMP, Cube UI, Skyline Console).
+  # Every product already uses the zh-TW below; forbidden lists only variants seen in shipped copy.
+
+  - en: Node
+    zh-TW: 節點
+    status: proposed
+
+  - en: Data center
+    aliases: [datacenter]
+    zh-TW: 資料中心
+    status: proposed
+
+  - en: Memory
+    zh-TW: 記憶體
+    status: proposed
+
+  - en: Firmware
+    zh-TW: 韌體
+    status: proposed
+
+  - en: License
+    zh-TW: 授權
+    forbidden: [許可證]
+    status: proposed
+
+  - en: Event
+    zh-TW: 事件
+    status: proposed
+
+  - en: Network
+    zh-TW: 網路
+    forbidden: [網絡]
+    status: proposed
+
+  - en: Subnet
+    zh-TW: 子網路
+    status: proposed
+
+  - en: Router
+    zh-TW: 路由器
+    status: proposed
+
+  - en: Load balancer
+    zh-TW: 負載平衡器
+    status: proposed
+    note: The device or service. CubeCMP also has 負載平衡 for the same English; use 負載平衡器.
+
+  - en: Region
+    zh-TW: 區域
+    status: proposed
+
+  - en: Backup
+    zh-TW: 備份
+    status: proposed
+
+  - en: Restore
+    zh-TW: 還原
+    forbidden: [恢復]
+    status: proposed
+    note: Restore from a backup, snapshot or default value. 恢復 is for "Resume".
+
+  - en: Resume
+    zh-TW: 恢復
+    status: proposed
+    note: Resume a paused instance or billing. Do not mix with "Restore" (還原).
+
+  - en: Template
+    zh-TW: 範本
+    status: proposed
+
+  - en: User
+    zh-TW: 使用者
+    forbidden: [用戶]
+    status: proposed
+
+  - en: Role
+    zh-TW: 角色
+    status: proposed
+
+  - en: Member
+    zh-TW: 成員
+    status: proposed
+
+  - en: Permission
+    zh-TW: 權限
+    status: proposed
+
+  - en: Login
+    aliases: [log in, sign in]
+    zh-TW: 登入
+    status: proposed
+
+  - en: Password
+    zh-TW: 密碼
+    status: proposed
+
+  - en: Search
+    zh-TW: 搜尋
+    status: proposed
+
+  - en: Settings
+    zh-TW: 設定
+    forbidden: [設置]
+    status: proposed
+
+  - en: Default
+    zh-TW: 預設
+    status: proposed
+
+  - en: Enable
+    zh-TW: 啟用
+    status: proposed
+
+  - en: Disable
+    zh-TW: 停用
+    forbidden: [禁用]
+    status: proposed
+
+  - en: Save
+    zh-TW: 儲存
+    status: proposed
+
+  - en: Refresh
+    zh-TW: 重新整理
+    forbidden: [刷新]
+    status: proposed
+    note: 刷新 is mainland usage. Auto-Refresh is 自動重新整理.
+
+  - en: Overview
+    zh-TW: 總覽
+    forbidden: [概覽]
+    status: proposed
+
+  - en: Uptime
+    aliases: [up time]
+    zh-TW: 運作時間
+    forbidden: [運行時間]
+    status: proposed
+    note: Node and service status use 運作中 / 未運作; 運行 is mainland usage.
+
+  # Candidates from CubeCMP: terms it already translates one way (most also match Skyline).
+
+  - en: Firewall
+    zh-TW: 防火牆
+    status: proposed
+
+  - en: Private network
+    zh-TW: 私有網路
+    status: proposed
+
+  - en: Node pool
+    zh-TW: 節點池
+    status: proposed
+    note: Kubernetes node pool.
+
+  - en: Object key
+    zh-TW: 物件儲存金鑰
+    forbidden: [物件金鑰]
+    status: proposed
+    note: Access key for the S3-compatible object storage.
+
+  - en: Justification
+    zh-TW: 緣由
+    status: proposed
+    note: The reason given in a resource request.
+
+  - en: Destroy
+    zh-TW: 銷毀
+    forbidden: [摧毀]
+    status: proposed
+
+  - en: Credit
+    zh-TW: 點數
+    forbidden: [額度]
+    status: proposed
+    note: Billing unit. 額度 means a limit.
+
+  - en: Billing
+    zh-TW: 計費
+    status: proposed
+
+  - en: Invoice
+    zh-TW: 帳單
+    status: proposed
+
+  - en: Application
+    zh-TW: 應用程式
+    status: proposed
+
+  - en: SSH key
+    zh-TW: SSH 金鑰
+    status: proposed
+
+  - en: Certificate
+    zh-TW: 憑證
+    status: proposed
+
+  - en: Gateway
+    zh-TW: 閘道
+    status: proposed
+
+  - en: Protocol
+    zh-TW: 協定
+    status: proposed
+
+  - en: Uplink
+    zh-TW: 上行
+    status: proposed
+
+  - en: Rule
+    zh-TW: 規則
+    status: proposed
+
+  - en: Price
+    zh-TW: 價格
+    status: proposed
+
+  - en: Suspend
+    zh-TW: 暫停
+    status: proposed
+
+  - en: Root disk
+    zh-TW: 根磁碟
+    forbidden: [系統磁碟]
+    status: proposed
+
+  - en: Archive
+    zh-TW: 封存
+    forbidden: [歸檔]
+    status: proposed
+    note: An archive file is 封存檔案. 歸檔 is mainland usage.
+
 # Never translated: brands, platforms, services, units and acronyms.
 # If the English text contains one of these, the zh-TW text must contain it verbatim
 # (or one of the short forms listed under `allow`).
