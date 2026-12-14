@@ -518,15 +518,15 @@ terms:
       - en: IPsec policy
         zh-TW: IPsec 策略
       - en: ingress policy
-        zh-TW: 進入策略
+        zh-TW: 入站政策
       - en: egress policy
-        zh-TW: 出口策略
+        zh-TW: 出站政策
       - en: CPU policy
         zh-TW: CPU 策略
       - en: affinity policy
         zh-TW: 親和性策略
     status: proposed
-    note: An access policy, as AWS IAM writes it (政策). A network, QoS or firewall policy is 策略.
+    note: An access policy, as AWS IAM writes it (政策), and ingress and egress policies (入站政策, 出站政策). A network, QoS, firewall, IKE, IPsec, CPU or affinity policy is 策略.
 
   - en: Account
     zh-TW: 帳號
