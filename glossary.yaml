@@ -494,6 +494,75 @@ terms:
     status: proposed
     note: Expiry cells, and only this phrase. "never" in a sentence has its own wording, 從不 means "has never done", and alert frequency keeps 從不.
 
+  # Terms the products translated differently (i18n-kit #4), with the wording chosen there.
+  # Usage has no term, because both translations are right by context: 使用率 for a percentage
+  # (CPU 使用率 (%)), 使用量 for an amount.
+
+  - en: Alert
+    zh-TW: 警示
+    forbidden: [告警]
+    status: proposed
+    note: 告警 is mainland usage.
+
+  - en: Policy
+    zh-TW: 政策
+    exceptions:
+      - en: QoS policy
+        zh-TW: QoS 策略
+      - en: firewall policy
+        zh-TW: 防火牆策略
+      - en: network policy
+        zh-TW: 網路策略
+      - en: IKE policy
+        zh-TW: IKE 策略
+      - en: IPsec policy
+        zh-TW: IPsec 策略
+      - en: ingress policy
+        zh-TW: 進入策略
+      - en: egress policy
+        zh-TW: 出口策略
+      - en: CPU policy
+        zh-TW: CPU 策略
+      - en: affinity policy
+        zh-TW: 親和性策略
+    status: proposed
+    note: An access policy, as AWS IAM writes it (政策). A network, QoS or firewall policy is 策略.
+
+  - en: Account
+    zh-TW: 帳號
+    exceptions:
+      - en: account balance
+        zh-TW: 帳戶餘額
+    status: proposed
+    note: A sign-in or service account (帳號). A billing account or its balance is 帳戶 (see Billing account).
+
+  - en: Host
+    zh-TW: 主機
+    exceptions:
+      - en: compute host
+        zh-TW: 運算節點
+    status: proposed
+
+  - en: Disk
+    zh-TW: 磁碟
+    status: proposed
+    note: 硬碟 only for a physical drive, as when adding or removing an OSD disk.
+
+  - en: Log
+    zh-TW: 日誌
+    exceptions:
+      - en: operation log
+        zh-TW: 操作紀錄
+      - en: log in
+        zh-TW: 登入
+    status: proposed
+    note: System and service logs (日誌). A history of actions is 紀錄 (操作紀錄), never 記錄.
+
+  - en: Health
+    zh-TW: 健康狀態
+    status: proposed
+    note: Also for short tab labels; not 健康 alone.
+
 # Never translated: brands, platforms, services, units and acronyms.
 # If the English text contains one of these, the zh-TW text must contain it verbatim
 # (or one of the short forms listed under `allow`).
