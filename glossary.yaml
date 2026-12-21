@@ -90,6 +90,12 @@ terms:
     status: proposed
     note: Pending decision. 重設 for settings and forms; hardware wording ("hard reset" 硬重置) may need an exception.
 
+  - en: Hard Reset
+    zh-TW: 強制重設
+    forbidden: [重置]
+    status: proposed
+    note: Pending decision. 重設 for settings and forms; hardware wording ("hard reset" 硬重置) may need an exception.
+
   - en: Details
     zh-TW: 詳細資訊
     forbidden: [詳情]
@@ -105,7 +111,6 @@ terms:
   # has one (i18n-kit lookup against its locale files, 2026-12-10).
   - en: Cluster
     zh-TW: 叢集
-    status: proposed
     note: A COS cluster or a Kubernetes cluster. CubeCMP and CubeCOS both use 叢集.
 
   - en: Site
@@ -120,17 +125,14 @@ terms:
 
   - en: External network
     zh-TW: 外部網路
-    status: proposed
     note: OpenStack's provider network that floating IPs come from. As CubeCMP writes it.
 
   - en: Security group
     zh-TW: 安全群組
-    status: proposed
     note: As CubeCMP writes it; it still leaves "AWS security group" in English, which this term warns on.
 
   - en: Server group
     zh-TW: 伺服器群組
-    status: proposed
     note: OpenStack's (anti-)affinity group of instances; CubeCMP has no text for it yet.
 
   - en: Bucket
@@ -178,46 +180,36 @@ terms:
 
   - en: Node
     zh-TW: 節點
-    status: proposed
 
   - en: Data center
     aliases: [datacenter]
     zh-TW: 資料中心
-    status: proposed
 
   - en: Memory
     zh-TW: 記憶體
-    status: proposed
 
   - en: Firmware
     zh-TW: 韌體
-    status: proposed
 
   - en: License
     zh-TW: 授權
     forbidden: [許可證]
-    status: proposed
 
   - en: Event
     zh-TW: 事件
-    status: proposed
 
   - en: Network
     zh-TW: 網路
     forbidden: [網絡]
-    status: proposed
 
   - en: Subnet
     zh-TW: 子網路
-    status: proposed
 
   - en: Router
     zh-TW: 路由器
-    status: proposed
 
   - en: Load balancer
     zh-TW: 負載平衡器
-    status: proposed
     note: The device or service. CubeCMP also has 負載平衡 for the same English; use 負載平衡器.
 
   - en: Region
@@ -226,12 +218,10 @@ terms:
 
   - en: Backup
     zh-TW: 備份
-    status: proposed
 
   - en: Restore
     zh-TW: 還原
     forbidden: [恢復]
-    status: proposed
     note: Restore from a backup, snapshot or default value. 恢復 is for "Resume".
 
   - en: Resume
@@ -241,7 +231,6 @@ terms:
 
   - en: Template
     zh-TW: 範本
-    status: proposed
 
   - en: User
     zh-TW: 使用者
@@ -250,61 +239,48 @@ terms:
 
   - en: Role
     zh-TW: 角色
-    status: proposed
 
   - en: Member
     zh-TW: 成員
-    status: proposed
 
   - en: Permission
     zh-TW: 權限
-    status: proposed
 
   - en: Login
     aliases: [log in, sign in]
     zh-TW: 登入
-    status: proposed
 
   - en: Password
     zh-TW: 密碼
-    status: proposed
 
   - en: Search
     zh-TW: 搜尋
-    status: proposed
 
   - en: Settings
     zh-TW: 設定
     forbidden: [設置]
-    status: proposed
 
   - en: Default
     zh-TW: 預設
-    status: proposed
 
   - en: Enable
     zh-TW: 啟用
-    status: proposed
 
   - en: Disable
     zh-TW: 停用
     forbidden: [禁用]
-    status: proposed
 
   - en: Save
     zh-TW: 儲存
-    status: proposed
 
   - en: Refresh
     zh-TW: 重新整理
     forbidden: [刷新]
-    status: proposed
     note: 刷新 is mainland usage. Auto-Refresh is 自動重新整理.
 
   - en: Overview
     zh-TW: 總覽
     forbidden: [概覽]
-    status: proposed
 
   - en: Uptime
     aliases: [up time]
@@ -317,11 +293,9 @@ terms:
 
   - en: Firewall
     zh-TW: 防火牆
-    status: proposed
 
   - en: Private network
     zh-TW: 私有網路
-    status: proposed
 
   - en: Node pool
     zh-TW: 節點池
@@ -356,19 +330,15 @@ terms:
 
   - en: Invoice
     zh-TW: 帳單
-    status: proposed
 
   - en: Application
     zh-TW: 應用程式
-    status: proposed
 
   - en: SSH key
     zh-TW: SSH 金鑰
-    status: proposed
 
   - en: Certificate
     zh-TW: 憑證
-    status: proposed
 
   - en: Gateway
     zh-TW: 閘道
@@ -376,7 +346,6 @@ terms:
 
   - en: Protocol
     zh-TW: 協定
-    status: proposed
 
   - en: Uplink
     zh-TW: 上行
@@ -544,7 +513,7 @@ terms:
     status: proposed
 
   - en: Disk
-    zh-TW: 磁碟
+    zh-TW: 硬碟
     status: proposed
     note: 硬碟 only for a physical drive, as when adding or removing an OSD disk.
 
@@ -562,6 +531,228 @@ terms:
     zh-TW: 健康狀態
     status: proposed
     note: Also for short tab labels; not 健康 alone.
+
+  - en: Audit log
+    zh-TW: 稽核紀錄
+    status: proposed
+
+  - en: Authentication
+    zh-TW: 身分驗證
+    status: proposed
+
+  - en: Authorization
+    zh-TW: 授權
+    status: proposed
+    note: Same zh-TW as License (授權), a different concept; context decides.
+
+  - en: Availability zone
+    zh-TW: 可用性區域
+    status: proposed
+
+  - en: Availability zone group
+    zh-TW: 可用性區域群組
+    status: proposed
+
+  - en: Bandwidth
+    zh-TW: 頻寬
+    status: proposed
+
+  - en: Bare metal
+    zh-TW: 裸機伺服器
+    status: proposed
+
+  - en: Block storage
+    zh-TW: 區塊儲存
+    status: proposed
+
+  - en: File storage
+    zh-TW: 檔案儲存
+    status: proposed
+
+  - en: Object storage
+    zh-TW: 物件儲存
+    status: proposed
+
+  - en: Bug
+    zh-TW: 程式錯誤
+    status: proposed
+
+  - en: Caching
+    zh-TW: 快取
+    status: proposed
+
+  - en: Certificate authority
+    zh-TW: 憑證授權機構（CA）
+    status: proposed
+
+  - en: Container
+    zh-TW: 容器
+    status: proposed
+
+  - en: Container image
+    zh-TW: 容器映像檔
+    status: proposed
+    note: Follows Image (映像檔).
+
+  - en: Compute node
+    zh-TW: 運算節點
+
+  - en: Controller node
+    zh-TW: 控制節點
+
+  - en: Storage node
+    zh-TW: 儲存節點
+
+  - en: Network node
+    zh-TW: 網路節點
+
+  - en: Compute with storage node
+    zh-TW: 運算融合節點
+
+  - en: Daemon
+    zh-TW: 常駐程式
+
+  - en: Dependency
+    zh-TW: 相依性
+    status: proposed
+
+  - en: Disaster recovery
+    zh-TW: 災難復原
+
+  - en: Downtime
+    zh-TW: 停機時間
+
+  - en: Endpoint
+    zh-TW: 端點
+    status: proposed
+
+  - en: Failover
+    zh-TW: 容錯移轉
+    status: proposed
+
+  - en: Health check
+    zh-TW: 健康檢查
+    status: proposed
+
+  - en: High availability
+    zh-TW: 高可用性
+
+  - en: Hybrid cloud
+    zh-TW: 混合雲
+
+  - en: Private cloud
+    zh-TW: 私有雲
+
+  - en: Public cloud
+    zh-TW: 公有雲
+
+  - en: Hypervisor
+    zh-TW: 虛擬化管理程式（Hypervisor）
+
+  - en: Kernel
+    zh-TW: 核心
+
+  - en: Metadata
+    zh-TW: 中繼資料
+    status: proposed
+
+  - en: Microservices
+    zh-TW: 微服務
+    status: proposed
+
+  - en: Middleware
+    zh-TW: 中介軟體
+    status: proposed
+
+  - en: Monitoring
+    zh-TW: 監控
+    status: proposed
+
+  - en: Multi-tenancy
+    zh-TW: 多租戶架構
+
+  - en: Packet loss
+    zh-TW: 封包遺失
+    status: proposed
+
+  - en: Private key
+    zh-TW: 私鑰
+    status: proposed
+
+  - en: Public key
+    zh-TW: 公鑰
+    status: proposed
+
+  - en: Provider network
+    zh-TW: Provider 網路
+    status: proposed
+    note: Not the same as External network (外部網路).
+
+  - en: Tenant
+    zh-TW: 租戶
+    status: proposed
+    note: OpenStack tenant; the product-level word is Project (專案).
+
+  - en: Tenant network
+    zh-TW: 租戶網路
+    status: proposed
+
+  - en: Rate limiting
+    zh-TW: 速率限制
+    status: proposed
+
+  - en: Replication
+    zh-TW: 複寫
+    status: proposed
+
+  - en: Reverse proxy
+    zh-TW: 反向代理
+    status: proposed
+
+  - en: Rolling upgrade
+    zh-TW: 滾動升級
+    status: proposed
+
+  - en: Token
+    zh-TW: 權杖
+    status: proposed
+    note: Matches API token (API 權杖).
+
+  - en: Virtualization
+    zh-TW: 虛擬化
+
+  - en: Vulnerability
+    zh-TW: 漏洞
+    status: proposed
+
+  - en: Zero trust
+    zh-TW: 零信任
+    status: proposed
+
+  - en: Administrator
+    zh-TW: 系統管理員
+    status: proposed
+    note: Site Admin is 站台管理員 (see Site).
+
+  - en: Raw disk
+    zh-TW: 未格式化磁碟
+    status: proposed
+
+  - en: Partition table
+    zh-TW: 磁碟分割表
+    status: proposed
+
+  - en: Immutable infrastructure
+    zh-TW: 不可變基礎架構
+    status: proposed
+
+  - en: Infrastructure as code
+    zh-TW: 基礎架構即程式碼（IaC）
+    status: proposed
+
+  - en: Hotfix
+    zh-TW: 緊急修補程式
+    status: proposed
 
 # Never translated: brands, platforms, services, units and acronyms.
 # If the English text contains one of these, the zh-TW text must contain it verbatim
@@ -593,3 +784,60 @@ doNotTranslate:
   - DNS
   - SSH
   - Slack
+  - Nova
+  - Neutron
+  - Cinder
+  - Glance
+  - Keystone
+  - Ceilometer
+  - Aodh
+  - Gnocchi
+  - Octavia
+  - Designate
+  - Barbican
+  - Ironic
+  - Masakari
+  - Senlin
+  - Zun
+  - Cyborg
+  - Blazar
+  - Tacker
+  - Vitrage
+  - Kuryr
+  - Sahara
+  - Skyline
+  - Bigstack
+  - CubeCOS
+  - CubeCMP
+  - CubeVDI
+  - CubeDPX
+  - Docker
+  - Terraform
+  - Ansible
+  - Prometheus
+  - Grafana
+  - Elasticsearch
+  - Kibana
+  - MariaDB
+  - MySQL
+  - PostgreSQL
+  - Redis
+  - RabbitMQ
+  - Kafka
+  - HAProxy
+  - Nginx
+  - Pacemaker
+  - Corosync
+  - GitHub
+  - GitLab
+  - Jenkins
+  - Helm
+  - Azure
+  - VMware
+  - vSphere
+  - KVM
+  - QEMU
+  - libvirt
+  - Linux
+  - Ubuntu
+  - LDAP
